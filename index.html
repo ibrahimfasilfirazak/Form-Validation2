@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+
+    <style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background-color: rgb(4, 4, 48);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+    }
+
+    form {
+        background:rgb(3, 3, 31);
+        width: 100%;
+        max-width: 380px;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: blue;
+    }
+
+    label {
+        display: block;
+        margin-top: 12px;
+        font-size: 14px;
+        color: blue;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px 12px;
+        margin-top: 6px;
+        border: 1px solid blue;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #4CAF50;
+        box-shadow: 0 0 5px rgba(76, 175, 80, 0.4);
+    }
+
+    input[type="submit"] {
+        margin-top: 20px;
+        background: linear-gradient(135deg, #4CAF50, #2e7d32);
+        color: black;
+        border: none;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 📱 Mobile responsiveness */
+    @media (max-width: 480px) {
+        form {
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            font-size: 20px;
+        }
+
+        input {
+            font-size: 15px;
+        }
+
+        input[type="submit"] {
+            font-size: 15px;
+        }
+    }
+</style>
+
+</head>
+<body>
+
+<form onsubmit="return validateForm()">
+    <h2>Registration Form</h2>
+
+    <label>Name</label>
+    <input type="text" id="name">
+
+    <label>Email</label>
+    <input type="text" id="email">
+
+    <label>Password</label>
+    <input type="password" id="password">
+
+    <label>Confirm Password</label>
+    <input type="password" id="cpassword">
+
+    <label>Mobile Number</label>
+    <input type="text" id="mobile">
+
+    <label>Age</label>
+    <input type="text" id="age">
+
+    <input type="submit" value="Register">
+</form>
+
+<script>
+function validateForm() {
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+    let cpassword = document.getElementById("cpassword").value;
+    let mobile = document.getElementById("mobile").value;
+    let age = document.getElementById("age").value;
+
+    if (name === "") {
+        alert("Name is required");
+        return false;
+    }
+
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        alert("Invalid email address");
+        return false;
+    }
+
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters");
+        return false;
+    }
+
+    if (password !== cpassword) {
+        alert("Passwords do not match");
+        return false;
+    }
+
+    if (mobile.length !== 10 || isNaN(mobile)) {
+        alert("Enter valid 10-digit mobile number");
+        return false;
+    }
+
+    if (isNaN(age) || age < 18) {
+        alert("Age must be 18 or above");
+        return false;
+    }
+
+    alert("Form submitted successfully!");
+    return true;
+}
+</script>
+
+</body>
+</html>
